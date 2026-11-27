@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liens Smart Apply HelloWork</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Outil une colonne : saisie en haut, lien généré dessous, rappel des règles en pied */
+:root {
+  --bg: #f5f8f6;
+  --surface: #ffffff;
+  --fg: #16261f;
+  --muted: #5a6b63;
+  --line: #d3ddd8;
+  --accent: #1f7a5c;
+  --accent-fg: #ffffff;
+  --accent-soft: #e3f1eb;
+  --code-bg: #eef3f0;
+  --ok: #1f7a5c;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1714; --surface: #16211c; --fg: #e4eee9; --muted: #96a8a0; --line: #2a3a33;
+    --accent: #4fb88f; --accent-fg: #08140f; --accent-soft: #1b3229; --code-bg: #1c2a24; --ok: #6fd0a8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1714; --surface: #16211c; --fg: #e4eee9; --muted: #96a8a0; --line: #2a3a33;
+  --accent: #4fb88f; --accent-fg: #08140f; --accent-soft: #1b3229; --code-bg: #1c2a24; --ok: #6fd0a8;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 40px 56px; display: grid; gap: 28px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); max-width: 62ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+label { font-weight: 600; font-size: 14px; }
+.hint { font-size: 13px; color: var(--muted); margin: 0; }
+input[type="text"] {
+  width: 100%; height: 46px; padding: 0 14px; font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px;
+}
+input[type="text"]:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.result {
+  font-family: var(--font-mono); font-size: 13.5px; background: var(--code-bg); border-radius: 8px; padding: 14px;
+  word-break: break-all; min-height: 48px; user-select: all;
+}
+.result .base { color: var(--muted); }
+.result .param { color: var(--accent); font-weight: 500; }
+.result.empty { font-family: var(--font-body); color: var(--muted); user-select: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button, .btn-link {
+  height: 42px; padding: 0 18px; font: inherit; font-weight: 600; border-radius: 8px; cursor: pointer;
+  display: inline-flex; align-items: center; text-decoration: none;
+}
+.btn-primary { background: var(--accent); color: var(--accent-fg); border: 0; }
+.btn-primary[disabled] { opacity: .5; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.btn-link[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+.status { font-size: 13px; color: var(--ok); font-weight: 600; }
+.rules { display: grid; gap: 10px; }
+.rules h2 { font-family: var(--font-display); font-size: 16px; font-weight: 600; margin: 0; }
+.rules ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--muted); max-width: 66ch; }
+.rules code { font-family: var(--font-mono); font-size: 13px; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; color: var(--fg); }
+@media (max-width: 480px) { h1 { font-size: 24px; } .actions > * { flex: 1 1 auto; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Regen School · Smart Apply</span>
+    <h1>Générateur de lien formulaire HelloWork</h1>
+    <p class="lead">Saisis l'intitulé de l'offre. Le lien à renseigner dans le champ Smart Apply de Buddi est généré avec le paramètre source encodé.</p>
+  </header>
+
+  <section class="panel">
+    <label for="sourceInput">Intitulé de l'offre</label>
+    <input type="text" id="sourceInput" autocomplete="off"
+           value="Chargé de communication en alternance H/F">
+    <p class="hint">Valeur d'exemple pré-remplie. Remplace-la par l'intitulé exact de l'annonce.</p>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <label for="result">Lien à copier dans Buddi</label>
+    <div class="result" id="result"></div>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="copyButton">Copier le lien</button>
+      <a class="btn-link btn-ghost" id="openLink" href="#" target="_blank" rel="noopener">Ouvrir le formulaire</a>
+      <span class="status" id="status" hidden>Lien copié</span>
+    </div>
+  </section>
+
+  <section class="rules">
+    <h2>À savoir</h2>
+    <ul>
+      <li>La valeur de <code>source</code> est enregistrée telle quelle dans le champ Description du lead créé.</li>
+      <li>Accents, espaces et caractères spéciaux (/, &amp;, #) sont encodés automatiquement et retrouvés en clair dans Salesforce.</li>
+      <li>Un lien par annonce. La structure du formulaire ne change pas, seul le paramètre varie.</li>
+      <li>Ouvrir le formulaire ne crée rien. Un lead n'est créé qu'à l'envoi de la candidature.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function () {
+  var BASE = 'https://regenschool.my.salesforce-sites.com/form/CandidatureHelloWork';
+  var input = document.getElementById('sourceInput');
+  var result = document.getElementById('result');
+  var copyButton = document.getElementById('copyButton');
+  var openLink = document.getElementById('openLink');
+  var status = document.getElementById('status');
+  var hideTimer;
+
+  function buildLink() {
+    var value = input.value.trim();
+    return value ? { value: value, url: BASE + '?source=' + encodeURIComponent(value) } : null;
+  }
+
+  function render() {
+    var link = buildLink();
+    status.hidden = true;
+    result.textContent = '';
+    if (!link) {
+      result.className = 'result empty';
+      result.textContent = 'Saisis l\'intitulé de l\'offre pour générer le lien.';
+      copyButton.disabled = true;
+      openLink.setAttribute('aria-disabled', 'true');
+      openLink.href = '#';
+      return;
+    }
+    result.className = 'result';
+    var base = document.createElement('span');
+    base.className = 'base';
+    base.textContent = BASE + '?source=';
+    var param = document.createElement('span');
+    param.className = 'param';
+    param.textContent = encodeURIComponent(link.value);
+    result.appendChild(base);
+    result.appendChild(param);
+    copyButton.disabled = false;
+    openLink.removeAttribute('aria-disabled');
+    openLink.href = link.url;
+  }
+
+  function selectResult() {
+    var range = document.createRange();
+    range.selectNodeContents(result);
+    var selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  function showStatus(text) {
+    status.textContent = text;
+    status.hidden = false;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { status.hidden = true; }, 2500);
+  }
+
+  copyButton.addEventListener('click', function () {
+    var link = buildLink();
+    if (!link) { return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link.url).then(function () {
+        showStatus('Lien copié');
+      }, function () {
+        selectResult();
+        showStatus('Lien sélectionné, fais Cmd+C');
+      });
+    } else {
+      selectResult();
+      showStatus('Lien sélectionné, fais Cmd+C');
+    }
+  });
+
+  input.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>
